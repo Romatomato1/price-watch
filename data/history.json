@@ -1,0 +1,23 @@
+{
+ "https://www.amazon.com/dp/B0FQFB8FMG": [
+  {
+   "t": "2026-11-28T16:51:56Z",
+   "p": 149.0,
+   "s": true
+  }
+ ],
+ "https://www.walmart.com/ip/17835006350": [
+  {
+   "t": "2026-11-28T16:51:56Z",
+   "p": 179.0,
+   "s": true
+  }
+ ],
+ "https://www.target.com/p/apple-airpods-pro-3/-/A-85978609": [
+  {
+   "t": "2026-11-28T16:51:56Z",
+   "p": 149.99,
+   "s": null
+  }
+ ]
+}
