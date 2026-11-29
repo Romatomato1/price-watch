@@ -137,12 +137,12 @@ function render(){
   const items = DATA.items;
   const deals = items.filter(isDeal).length;
   const offers = items.reduce((n,i)=>n+i.offers.length,0);
-  const savings = items.reduce((s,i)=>{ const reg=Math.max(0,...i.offers.flatMap(o=>o.points.map(p=>p.p))); return s + (i.best && reg>i.best.price ? reg-i.best.price : 0); },0);
+  const okCount = items.reduce((n,i)=>n+i.offers.filter(o=>!o.error && o.points.length).length,0);
   $("#summary").innerHTML = [
     ["Tracking", items.length + (items.length===1?" item":" items")],
     ["Store listings", offers],
     ["At or under target", deals],
-    ["Below highest seen", money(Math.round(savings))],
+    ["Reading OK", okCount + " of " + offers],
   ].map(([k,v])=>`<div class="stat"><div class="k">${k}</div><div class="v">${esc(v)}</div></div>`).join("");
 
   $("#tools").innerHTML = items.length ? [["all","All"],["deals","Deals"],["errors","Needs a check"]].map(([k,l])=>`<button data-f="${k}" aria-pressed="${filter===k}">${l}</button>`).join("") : "";

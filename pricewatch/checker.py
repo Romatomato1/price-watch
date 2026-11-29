@@ -16,6 +16,20 @@ def quote(url: str) -> Quote:
     return fetch(url)
 
 
+def confirmed_quote(url: str, prev: dict | None) -> Quote:
+    """A >15% move vs the last reading gets fetched again; if the two disagree, keep the one
+    closer to the previous price and flag it. Stops one bad page from creating a fake deal."""
+    q = quote(url)
+    if not (q.ok and prev and abs(q.price - prev["p"]) / prev["p"] > 0.15):
+        return q
+    q2 = quote(url)
+    if q2.ok and abs(q2.price - q.price) / q.price < 0.01:
+        return q2
+    keep = min((x for x in (q, q2) if x.ok), key=lambda x: abs(x.price - prev["p"]))
+    keep.extra["unconfirmed"] = True
+    return keep
+
+
 def latest(points: list) -> dict | None:
     return points[-1] if points else None
 
@@ -95,7 +109,7 @@ def check(only: list[str] | None = None, workers: int = 4) -> list[dict]:
     jobs = [(it, o) for it in items for o in it["offers"] if not o.get("manual")]
     before = {o["url"]: latest(hist.get(o["url"], [])) for it in items for o in it["offers"]}
     with ThreadPoolExecutor(workers) as ex:
-        quotes = list(ex.map(lambda j: quote(j[1]["url"]), jobs))
+        quotes = list(ex.map(lambda j: confirmed_quote(j[1]["url"], before.get(j[1]["url"])), jobs))
     for (it, o), q in zip(jobs, quotes):
         apply_quote(it, o, q, hist, t)
         if not q.ok:

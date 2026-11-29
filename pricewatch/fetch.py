@@ -170,7 +170,6 @@ SITE_PATTERNS = {
                r'"priceAmount":\s*([\d.]+)',
                r'id="priceblock_(?:ourprice|dealprice)"[^>]*>\s*\$?([\d,]+\.\d\d)'],
     "Best Buy": [r'"customerPrice":\s*([\d.]+)', r'"currentPrice":\s*([\d.]+)'],
-    "Walmart": [r'"priceInfo":\{.{0,400}?"currentPrice":\{[^}]*?"price":\s*([\d.]+)', r'itemprop="price"[^>]*content="([\d.]+)"'],
     "Target": [r'\\?"current_retail\\?":\s*([\d.]+)', r'\\?"formatted_current_price\\?":\s*\\?"\$([\d.,]+)'],
     "Newegg": [r'"FinalPrice":\s*([\d.]+)'],
     "Costco": [r'"finalOnlinePrice"\s*:\s*"?([\d.]+)'],
@@ -198,11 +197,39 @@ def _title(page: str) -> str:
     return re.sub(r"\s*[:|\-–]\s*(Amazon\.com|Best Buy|Walmart\.com|Target|Newegg\.com|Costco|B&H Photo).*$", "", t, flags=re.I)[:200]
 
 
+def _walmart(page: str, q: Quote) -> bool:
+    """Walmart's page state holds the main product at props.pageProps.initialData.data.product.
+    Carousels and other sellers' offers also contain "currentPrice", so never take the first regex hit."""
+    m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', page, re.S)
+    if not m:
+        return False
+    try:
+        prod = json.loads(m.group(1))["props"]["pageProps"]["initialData"]["data"]["product"]
+    except Exception:
+        return False
+    pi = prod.get("priceInfo") or {}
+    price = _num((pi.get("currentPrice") or {}).get("price"))
+    if not price:
+        return False
+    q.price, q.source = price, "walmart-state"
+    st = prod.get("availabilityStatus")
+    q.in_stock = True if st == "IN_STOCK" else False if st == "OUT_OF_STOCK" else None
+    q.title = prod.get("name") or q.title
+    img = (prod.get("imageInfo") or {}).get("thumbnailUrl") or ""
+    q.image = img if img.startswith("https://") else q.image
+    was = _num((pi.get("wasPrice") or {}).get("price"))
+    if was and was > price:
+        q.extra["regular"] = was
+    return True
+
+
 def parse(page: str, url: str) -> Quote:
     q = Quote(url=url, store=store_name(url))
     blocked = re.search(r"captcha|robot check|access denied|are you a human|px-captcha|request unsuccessful", page[:20000], re.I)
     # Site patterns first for stores where schema.org can be stale or list-price only.
-    if q.store in ("Amazon", "Best Buy", "Target"):
+    if q.store == "Walmart" and _walmart(page, q):
+        pass
+    elif q.store in ("Amazon", "Best Buy", "Target"):
         _site(page, q) or _jsonld(page, q) or _metatags(page, q)
     else:
         _jsonld(page, q) or _metatags(page, q) or _site(page, q)
