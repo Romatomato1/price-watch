@@ -247,7 +247,11 @@ def parse(page: str, url: str) -> Quote:
     q.title = htmllib.unescape(q.title).strip()
     q.image = q.image or _meta(page, "og:image")
     if not q.ok:
-        q.error = "blocked by the store (bot check)" if blocked else "no price found on page"
+        geo = re.search(r'id="glow-ingress-line2"[^>]*>\s*([^<]+?)\s*<', page) if q.store == "Amazon" else None
+        if geo and not re.search(r"\d{5}|United States", geo.group(1)):
+            q.error = f"Amazon thinks you're in {geo.group(1)} (VPN?) and hides the price"
+        else:
+            q.error = "blocked by the store (bot check)" if blocked else "no price found on page"
     return q
 
 
