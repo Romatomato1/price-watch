@@ -10,18 +10,18 @@
     {
      "url": "https://www.amazon.com/dp/B0FQFB8FMG",
      "store": "Amazon",
-     "checked": "2026-12-01T18:30:54Z",
-     "error": "Amazon thinks you're in Update location (VPN?) and hides the price",
-     "ok": "2026-11-30T17:19:06Z",
+     "checked": "2026-12-02T18:08:26Z",
+     "error": "",
+     "ok": "2026-12-02T18:08:26Z",
      "source": "site",
      "title": "Apple AirPods Pro 3 Wireless Earbuds with Active Noise Cancellation | Live Translation, Heart Rate Sensing, Hearing Aid Feature, Bluetooth Headphones, Spatial A"
     },
     {
      "url": "https://www.walmart.com/ip/17835006350",
      "store": "Walmart",
-     "checked": "2026-12-01T18:30:54Z",
+     "checked": "2026-12-02T18:08:26Z",
      "error": "",
-     "ok": "2026-12-01T18:30:54Z",
+     "ok": "2026-12-02T18:08:26Z",
      "source": "walmart-state",
      "title": "Apple AirPods Pro 3",
      "regular": 249.0
@@ -29,9 +29,9 @@
     {
      "url": "https://www.target.com/p/apple-airpods-pro-3/-/A-85978609",
      "store": "Target",
-     "checked": "2026-12-01T18:30:54Z",
+     "checked": "2026-12-02T18:08:26Z",
      "error": "",
-     "ok": "2026-12-01T18:30:54Z",
+     "ok": "2026-12-02T18:08:26Z",
      "source": "target-api",
      "title": "Apple AirPods Pro 3 Wireless Earbuds with Active Noise Cancellation",
      "regular": 249.99
@@ -49,5 +49,5 @@
   "realert_pct": 3,
   "toast": true
  },
- "updated": "2026-12-01T18:30:54Z"
+ "updated": "2026-12-02T18:08:26Z"
 }
