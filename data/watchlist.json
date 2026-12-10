@@ -10,7 +10,7 @@
     {
      "url": "https://www.amazon.com/dp/B0FQFB8FMG",
      "store": "Amazon",
-     "checked": "2026-12-09T20:06:32Z",
+     "checked": "2026-12-10T03:09:03Z",
      "error": "blocked by the store (bot check)",
      "ok": "2026-12-07T20:21:08Z",
      "source": "site",
@@ -19,7 +19,7 @@
     {
      "url": "https://www.walmart.com/ip/17835006350",
      "store": "Walmart",
-     "checked": "2026-12-09T20:06:32Z",
+     "checked": "2026-12-10T03:09:03Z",
      "error": "blocked by the store (bot check)",
      "ok": "2026-12-04T03:00:02Z",
      "source": "walmart-state",
@@ -29,9 +29,9 @@
     {
      "url": "https://www.target.com/p/apple-airpods-pro-3/-/A-85978609",
      "store": "Target",
-     "checked": "2026-12-09T20:06:32Z",
+     "checked": "2026-12-10T03:09:03Z",
      "error": "",
-     "ok": "2026-12-09T20:06:32Z",
+     "ok": "2026-12-10T03:09:03Z",
      "source": "target-api",
      "title": "Apple AirPods Pro 3 Wireless Earbuds with Active Noise Cancellation",
      "regular": 249.99
@@ -49,5 +49,5 @@
   "realert_pct": 3,
   "toast": true
  },
- "updated": "2026-12-09T20:06:32Z"
+ "updated": "2026-12-10T03:09:03Z"
 }
